@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vishal Garg | Forecasting & Analytics</title>
+<meta name="description" content="Vishal Garg: Manager, Forecasting & Analytics at Sanofi. Rare disease, oncology, vaccines and biosimilar forecasting.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vishal Garg | Forecasting &amp; Analytics">
+<meta property="og:description" content="Manager, Forecasting &amp; Analytics at Sanofi. Pharma forecasting across rare disease, oncology, vaccines and biosimilars.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bff'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='white' text-anchor='middle'%3EVG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f7;--bg2:#e7ebf4;--card:#ffffff;--line:#e0e5ef;--text:#0b1220;--mute:#5b6783;
+  --accent:#2563eb;--accent2:#7c3aed;--warn:#f97316;--good:#16a34a;--glow:rgba(37,99,235,.12);--onacc:#fff;
+  --sh:0 1px 2px rgba(15,23,42,.05),0 14px 30px -20px rgba(15,23,42,.25);--shh:0 2px 4px rgba(15,23,42,.06),0 22px 40px -18px rgba(37,99,235,.35);
+}
+[data-theme="dark"]{
+  --bg:#0a0f1d;--bg2:#0f1629;--card:#111a30;--line:#1f2b47;--text:#eaf0ff;--mute:#8d9bbd;
+  --accent:#5b8cff;--accent2:#a78bfa;--warn:#fb923c;--good:#34d399;--glow:rgba(91,140,255,.18);--onacc:#fff;
+  --sh:0 1px 2px rgba(0,0,0,.3);--shh:0 22px 40px -18px rgba(91,140,255,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:26px 26px;background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.lead{color:var(--mute);max-width:720px;font-size:17px}
+
+/* rail */
+.rail{position:fixed;left:16px;top:16px;bottom:16px;width:216px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 14px;display:flex;flex-direction:column;z-index:60;box-shadow:var(--sh)}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 18px}
+.mono{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-weight:900;letter-spacing:-.04em}
+.brand b{display:block;font-size:15px;line-height:1.15}.brand span{font-size:12px;color:var(--mute)}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nv{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:13px;font-size:14.5px;font-weight:600;color:var(--mute);cursor:pointer;transition:.18s}
+.nv i{font-style:normal;font-size:17px;width:22px;text-align:center}
+.nv:hover{background:var(--bg);color:var(--text)}
+.nv.on{background:var(--text);color:var(--card)}
+.railfoot{margin-top:auto;padding:12px 8px 2px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+.railfoot a{color:var(--accent);font-weight:600}
+.themebtn{position:fixed;top:18px;right:22px;z-index:70;width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:17px;box-shadow:var(--sh)}
+main{margin-left:248px;padding:22px 24px 40px 8px;max-width:1280px}
+.view{display:none}
+.view.on{display:block;animation:vin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.vh{padding:10px 56px 26px 4px}
+.vh h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
+@media(max-width:900px){
+  .rail{top:auto;left:10px;right:10px;bottom:10px;width:auto;flex-direction:row;padding:6px;border-radius:20px}
+  .brand,.railfoot{display:none}
+  .nav{flex-direction:row;width:100%;justify-content:space-between}
+  .nv{flex-direction:column;gap:2px;padding:7px 4px;font-size:10.5px;flex:1;text-align:center;border-radius:14px}
+  .nv i{font-size:18px}
+  main{margin-left:0;padding:16px 14px 100px}
+  .themebtn{top:12px;right:12px;width:38px;height:38px}
+  .vh{padding-right:48px}
+}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;position:relative;overflow:hidden;box-shadow:var(--sh);transition:transform .25s,box-shadow .25s,border-color .25s}
+.t.link{cursor:pointer}
+.t.link:hover{transform:translateY(-4px);box-shadow:var(--shh);border-color:var(--accent)}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.r2{grid-row:span 2}
+@media(max-width:1180px){.s3{grid-column:span 6}.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.r2{grid-row:auto}}
+@media(max-width:560px){.t{padding:20px;border-radius:20px}}
+.th{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.th em{font-style:normal;color:var(--accent)}
+.hero-t{container-type:inline-size;background:linear-gradient(135deg,#0a1230 0%,#14246b 58%,#3a2a8f 100%);color:#fff;border:0;display:flex;flex-direction:column;min-height:420px}
+.hero-t:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(125,150,255,.35),transparent 65%);pointer-events:none}
+.hero-t .th{color:#aab8e6;position:relative;padding-right:46px}@media(max-width:900px){.hero-t .th em{display:none}}
+#hcv{display:block;width:100%;height:230px;cursor:crosshair;position:relative}
+@media(max-width:560px){#hcv{height:170px}}
+.hname{font-weight:900;letter-spacing:-.035em;line-height:1;font-size:min(80px,calc((100cqw - 60px)/6.6));color:#fff;white-space:nowrap;margin:26px 0 6px;position:relative;opacity:0;filter:blur(16px);letter-spacing:.32em}
+.view.on .hname{animation:focus 1.6s cubic-bezier(.2,.8,.2,1) .1s forwards}
+@keyframes focus{to{opacity:1;filter:blur(0);letter-spacing:-.035em}}
+.hlead{color:#c9d5f7;font-size:15.5px;max-width:600px;margin-top:14px;position:relative;line-height:1.55}
+.hchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative}
+.hchips span{font-size:12.5px;font-weight:600;color:#e6ecff;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.hlead,.hchips{opacity:0}.view.on .hlead{animation:hfade .7s 1.7s forwards}.view.on .hchips{animation:hfade .7s 1.9s forwards}
+@media(prefers-reduced-motion:reduce){.hlead,.hchips{opacity:1}}
+.hrole,.hask{opacity:0}.view.on .hrole{animation:hfade .7s 1.2s forwards}.view.on .hask{animation:hfade .7s 1.5s forwards}
+@keyframes hfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hname,.hrole,.hask{opacity:1;filter:none;letter-spacing:-.035em}}
+.hrole{font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:8px 0 10px;position:relative}
+.hrole span{color:#9db9ff}
+.hask{font-size:clamp(15px,1.6vw,18px);color:#d4defa;min-height:30px;position:relative;margin-bottom:6px}
+.hask b{color:#fff}
+.caret{display:inline-block;width:2px;height:1em;background:#9db9ff;margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hint{font:500 11px 'JetBrains Mono',monospace;color:#8294cf;letter-spacing:.08em;position:relative}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:20px;position:relative}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:13px;font-weight:700;font-size:14.5px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:#fff;color:#0a1230;border-color:transparent}
+.btn.g{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+.now{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--good);font-weight:700;margin-bottom:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(22,163,74,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px transparent}}
+.t h3{font-size:19px;letter-spacing:-.02em;line-height:1.25}
+.t p.sm{color:var(--mute);font-size:14px;margin-top:6px}
+.big{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.kt{display:flex;flex-direction:column;justify-content:space-between;min-height:128px}
+.kt .kn{font-size:46px;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--accent)}
+.kt span{font-size:13.5px;color:var(--mute);line-height:1.35}
+.kt.acc{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0}
+.kt.acc .kn,.kt.acc span{color:#fff}
+.qrow{display:flex;gap:12px;align-items:center;padding:12px 4px;border-top:1px solid var(--line);cursor:pointer;transition:.2s;border-radius:10px}
+.qrow:first-of-type{border-top:0}
+.qrow:hover{background:var(--bg);padding-left:10px}
+.qrow b{width:26px;height:26px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:12px;color:var(--accent);flex:none}
+.qrow span{flex:1;font-weight:600;font-size:15px}
+.qrow i{font-style:normal;color:var(--accent);font-weight:700}
+.areas2{display:grid;gap:10px}
+.ar{display:flex;gap:12px;align-items:center}
+.ar i{width:12px;height:36px;border-radius:6px;flex:none}
+.ar b{display:block;font-size:15px;line-height:1.2}.ar small{color:var(--mute);font-size:12.5px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.cp{padding:7px 13px;border-radius:99px;background:var(--bg);font-size:13px;font-weight:600;border:1px solid var(--line)}
+.cp.soft{border-style:dashed;opacity:.6;background:none}
+.cta-t{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border:0}
+[data-theme="dark"] .cta-t{background:linear-gradient(135deg,#16224a,#2a1f6b)}
+.cta-t .th{color:#9fb0d8}
+.cta-t a.ln{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(255,255,255,.14);font-weight:600;font-size:14.5px}
+.cta-t a.ln:hover{color:#9db9ff}
+
+/* flow (method) / lab / expertise / skills css pulled from v2 */
+
+.flow{display:grid;grid-template-columns:1fr 52px 1fr 52px 1fr;gap:0;margin-top:40px;align-items:stretch}
+@media(max-width:980px){.flow{grid-template-columns:1fr}.arrow{height:44px}.arrow:before{width:2px!important;height:100%!important;left:50%!important;top:0!important}.arrow:after{left:calc(50% - 5px)!important;top:auto!important;bottom:0;transform:rotate(135deg)!important}}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;cursor:pointer;transition:.25s;position:relative;overflow:hidden}
+.stage:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 18px 40px -20px var(--glow)}
+.stage .num{font:500 12px 'JetBrains Mono',monospace;color:var(--accent);letter-spacing:.14em}
+.stage h3{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:4px 0 2px}
+.stage .sub{color:var(--mute);font-size:14px;margin-bottom:16px}
+.steps{list-style:none;position:relative;padding-left:22px}
+.steps:before{content:"";position:absolute;left:5px;top:8px;bottom:14px;width:2px;background:var(--line)}
+.steps:after{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:travel 3.4s ease-in-out infinite}
+@keyframes travel{0%{top:6px;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:calc(100% - 18px);opacity:0}}
+.steps li{position:relative;font-size:14.5px;padding:6px 0;color:var(--text)}
+.steps li:before{content:"";position:absolute;left:-21px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--bg2);border:2px solid var(--line)}
+.steps li small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4}
+.steps li.out{font-weight:700;color:var(--accent)}
+.steps li.out:before{background:var(--accent);border-color:var(--accent)}
+.arrow{position:relative}
+.arrow:before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,var(--accent) 0 8px,transparent 8px 16px);background-size:16px 2px;animation:dash 1s linear infinite}
+.arrow:after{content:"";position:absolute;right:2px;top:calc(50% - 5px);width:10px;height:10px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg)}
+@keyframes dash{to{background-position:16px 0}}
+.dash-band{margin-top:22px;background:linear-gradient(120deg,var(--card),var(--bg));border:1px dashed var(--accent);border-radius:18px;padding:22px 24px}
+.dash-band h3{font-size:18px;margin-bottom:12px}
+.chiprow{display:flex;gap:10px;flex-wrap:wrap}
+.chiprow span{padding:8px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13.5px}
+.formula{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 13px 'JetBrains Mono',monospace}
+.formula b{padding:6px 12px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-weight:500}
+.formula b.k{border-color:var(--accent);color:var(--accent)}
+.formula i{font-style:normal;color:var(--mute)}
+
+
+
+.labtop{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin:28px 0 16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{background:none;border:0;color:var(--mute);padding:8px 16px;font:600 13px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--onacc)}
+.labtop .tl2{font-size:12px;color:var(--mute);font-family:'JetBrains Mono',monospace;margin-right:8px}
+.lab{display:grid;grid-template-columns:350px 1fr;gap:18px;align-items:start}
+@media(max-width:1000px){.lab{grid-template-columns:1fr}}
+.panel{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+@media(max-width:1000px){.panel{position:static;max-height:none}}
+.tabs{display:flex;gap:4px;margin-bottom:14px;background:var(--bg2);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;color:var(--mute);padding:8px 4px;border-radius:7px;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--accent);color:var(--onacc)}
+.grp{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:18px 0 2px}
+.grp:first-child{margin-top:0}
+.sl label{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:12px 0 3px}
+.sl label b{color:var(--text);font-family:'JetBrains Mono',monospace;font-weight:500}
+input[type=range]{width:100%;accent-color:var(--accent);height:18px}
+.evc{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:var(--bg2);transition:.2s}
+.evc.off{opacity:.5}
+.evh{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.evh .bd{width:22px;height:22px;border-radius:50%;background:var(--accent2);color:#fff;font-size:12px;display:grid;place-items:center;flex:none}
+.evh input{accent-color:var(--accent);margin-left:auto;width:18px;height:18px}
+.evh em{font-style:normal;font-size:11px;color:var(--mute);font-weight:500;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.dash{grid-template-columns:1fr}}
+.dash .wide{grid-column:1/-1}
+.dash h4{font-size:14px;margin-bottom:2px}
+.dash .cap{font-size:12px;color:var(--mute);margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi small{color:var(--mute);font-size:12px;display:block}
+.kpi b{font-size:22px;letter-spacing:-.02em}
+svg text{fill:var(--mute);font:10.5px Inter,sans-serif}
+svg .vt{fill:var(--text);font-weight:600}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);flex-wrap:wrap;margin:2px 0 4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.fun{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.fr{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;font-size:12.5px}
+.fr span{color:var(--mute)}
+.fb{height:26px;border-radius:6px;background:linear-gradient(90deg,var(--accent2),var(--accent));display:flex;align-items:center;padding-left:10px;font:500 12px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;min-width:fit-content;transition:width .5s}
+.fb.m{background:linear-gradient(90deg,var(--accent),#34d399);color:#04201c}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+
+
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:border-color .25s,box-shadow .25s,transform .15s;transform-style:preserve-3d}
+.ex:hover{border-color:var(--accent);box-shadow:0 12px 30px -12px var(--glow)}
+.ex .ic{font-size:26px;margin-bottom:12px}
+.ex h3{font-size:17px;margin-bottom:8px}
+.ex p{color:var(--mute);font-size:14.5px}
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+@media(max-width:800px){.areas{grid-template-columns:repeat(2,1fr)}}
+.area{padding:20px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card),var(--bg2))}
+.area b{display:block;font-size:17px;margin-bottom:4px}
+.area span{font-size:13px;color:var(--mute)}
+
+
+
+.filters{display:flex;gap:8px;margin:28px 0 18px;flex-wrap:wrap}
+.f{border:1px solid var(--line);background:none;color:var(--mute);padding:7px 16px;border-radius:99px;cursor:pointer;font:600 13px Inter}
+.f.on{background:var(--accent);color:var(--onacc);border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:9px 16px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14px;transition:.2s}
+.chip.hide{display:none}
+.chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+
+.panel{top:20px;max-height:calc(100vh - 40px)}
+.dash-band{background:var(--card)}
+.stage,.card,.kpi{box-shadow:var(--sh)}
+.card{border-radius:20px}
+.cards{margin-top:0}
+.sec-t{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:34px 0 4px}
+
+/* career curve */
+.curve{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 14px 8px;box-shadow:var(--sh)}
+.curve svg{display:block;width:100%;height:auto;overflow:visible}
+.cline{stroke-dasharray:1;animation:draw 2.4s cubic-bezier(.3,.6,.2,1) .2s both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.carea,.cproj{animation:fade 1.4s 1.2s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.node{cursor:pointer;outline:none;transform-box:fill-box;transform-origin:center;transition:transform .2s}
+.node>*{animation:fade .5s both;animation-delay:calc(.5s + var(--d))}
+.node circle.c{fill:var(--accent2);stroke:var(--card);stroke-width:3}
+.node text.nn{fill:#fff;font:700 13px Inter,sans-serif;text-anchor:middle}
+.node .ring{fill:none;stroke:var(--accent);stroke-width:2;opacity:0}
+.node.sel .ring{opacity:1!important;animation:none}.node.sel circle.c{fill:var(--accent)}
+.node:hover,.node:focus-visible{transform:scale(1.15)}
+.node text.nl{fill:var(--text);font:600 13px Inter,sans-serif;text-anchor:middle}
+@media(max-width:700px){.node text.nl{display:none}}
+.cdet{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:6px 26px;padding:20px 22px;margin-top:14px;overflow:hidden;height:auto}
+.cdet>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:800px){.cdet{grid-template-columns:1fr}}
+.cdet h3{font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.cdet .m{color:var(--mute);font-size:14px;margin-top:4px}
+.cdet .w{font:500 12px 'JetBrains Mono',monospace;color:var(--accent);margin-top:8px;display:block}
+.cdet ul{list-style:none}
+.cdet li{position:relative;padding:7px 0 7px 18px;color:var(--mute);font-size:15px;border-bottom:1px dashed var(--line)}
+.cdet li:last-child{border:0}
+.cdet li:before{content:"▸";position:absolute;left:0;color:var(--accent)}
+.cdet li b{color:var(--text)}
+.cchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cchips button{border:1px solid var(--line);background:var(--card);color:var(--mute);padding:8px 15px;border-radius:99px;cursor:pointer;font:600 13px Inter,sans-serif;transition:.2s}
+.cchips button.on{background:var(--text);color:var(--card);border-color:transparent}
+
+/* contact */
+.cbig{background:linear-gradient(135deg,#0a1230,#14246b 60%,#3a2a8f);color:#fff;border:0;padding:44px;border-radius:28px}
+.cbig h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;line-height:1.1;margin-bottom:10px}
+.cbig p{color:#c9d5f7;max-width:560px}
+.cbig .ctas{margin-top:26px;padding:0}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:700px){.edu{grid-template-columns:1fr}}
+.foot{margin-top:30px;color:var(--mute);font-size:12.5px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== v3+ additions ===== */
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 18px;padding:4px 4px 0}
+.greet b{display:block;font-size:22px;letter-spacing:-.02em;line-height:1.2}
+.greet span{color:var(--mute);font-size:14px}
+.tact{display:flex;gap:10px;align-items:center}
+.themebtn{position:static!important;box-shadow:none}
+.kbtn{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:600 13.5px Inter,sans-serif;cursor:pointer;min-width:210px}
+.kbtn:hover{border-color:var(--accent);color:var(--text)}
+.kbtn kbd{margin-left:auto;font:500 11px 'JetBrains Mono',monospace;border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--bg)}
+.tcta{height:42px;display:inline-flex;align-items:center;padding:0 18px;border-radius:13px;background:var(--text);color:var(--card);font-weight:700;font-size:14px;white-space:nowrap}
+.tcta:hover{opacity:.9}
+@media(max-width:900px){.tbar{padding-right:0}.kbtn{min-width:0}.kbtn kbd,.kbtn .kl{display:none}.greet span{display:none}.greet b{font-size:18px}.tcta{display:none}}
+/* hero aurora + avatar */
+.aur{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
+.a1{width:340px;height:340px;left:-80px;top:-90px;background:#2dd4bf;opacity:.28}
+.a2{width:380px;height:380px;right:-120px;top:30%;background:#8b5cf6;opacity:.38;animation-duration:20s}
+.a3{width:300px;height:300px;left:30%;bottom:-160px;background:#3b82f6;opacity:.4;animation-duration:24s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.12)}100%{transform:translate(-30px,25px) scale(.95)}}
+.avatar{width:54px;height:54px;border-radius:50%;position:relative;overflow:hidden;background:linear-gradient(135deg,#2dd4bf,#6366f1);border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;font:900 18px Inter,sans-serif;color:#fff;letter-spacing:-.04em;flex:none}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-t .th{align-items:flex-start}
+/* live tile */
+.thl{color:var(--accent);font-style:normal}
+.mseg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0 4px;background:var(--bg)}
+.mseg button{border:0;background:none;padding:6px 12px;font:600 12px Inter,sans-serif;color:var(--mute);cursor:pointer}
+.mseg button.on{background:var(--text);color:var(--card)}
+/* kpi visuals */
+.kv{margin-top:14px}
+.yrs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.yrs i{height:8px;border-radius:4px;background:var(--line);overflow:hidden;position:relative}
+.yrs i:after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.view.on .yrs i:after{animation:fillx .5s forwards;animation-delay:calc(.4s + var(--i)*.18s)}
+@keyframes fillx{to{transform:none}}
+.kvl{display:flex;justify-content:space-between;font:500 10.5px 'JetBrains Mono',monospace;color:var(--mute);margin-top:5px}
+.dotg{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:180px}
+.dotg i{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.view.on .dotg i{animation:dotin .3s forwards;animation-delay:calc(.3s + var(--i)*30ms)}
+@keyframes dotin{to{background:var(--accent2);transform:scale(1.1)}}
+.brands{display:flex;gap:6px;flex-wrap:wrap}
+.brands span{font-size:11.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 9px}
+.tabar{display:flex;gap:4px;height:8px}
+.tabar i{flex:1;border-radius:4px;transform:scaleY(0)}
+.view.on .tabar i{animation:fy .4s forwards;animation-delay:calc(.5s + var(--i)*.15s)}
+@keyframes fy{to{transform:none}}
+/* impact carousel */
+.car{overflow:hidden;border-radius:16px}
+.track{display:flex;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.slide{flex:0 0 100%;padding:4px 2px}
+.slide b{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:900;letter-spacing:-.04em;line-height:1.05;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide p{font-size:15.5px;color:var(--text);margin-top:8px;max-width:520px}
+.slide small{display:inline-block;margin-top:12px;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:var(--bg);border-radius:6px;padding:3px 8px}
+.cdots{display:flex;gap:6px;margin-top:16px}
+.cdots button{width:8px;height:8px;border-radius:99px;border:0;background:var(--line);cursor:pointer;padding:0;transition:.3s}
+.cdots button.on{width:24px;background:var(--accent)}
+.areas2.g2{grid-template-columns:1fr 1fr}
+/* impact view */
+.impg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:1100px){.impg{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.impg{grid-template-columns:1fr}}
+.imc{padding:24px}
+.imc b{display:block;font-size:34px;font-weight:900;letter-spacing:-.04em;line-height:1.05;margin-bottom:10px;color:var(--accent)}
+.imc:nth-child(3n+2) b{color:var(--accent2)}.imc:nth-child(3n) b{color:var(--warn)}
+.imc p{font-size:15px;color:var(--text)}
+.imc small{display:inline-block;margin-top:14px;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:var(--bg);border-radius:6px;padding:3px 8px}
+/* command palette */
+.pal{position:fixed;inset:0;z-index:100;background:rgba(10,15,29,.45);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
+.pal.on{display:flex}
+.pbox{width:min(560px,92vw);background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);overflow:hidden;animation:vin .2s}
+.pbox input{width:100%;border:0;border-bottom:1px solid var(--line);padding:18px 20px;font:500 16px Inter,sans-serif;background:none;color:var(--text);outline:none}
+.pbox ul{list-style:none;max-height:340px;overflow:auto;padding:6px}
+.pbox li{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:10px;cursor:pointer;font-size:14.5px;font-weight:600}
+.pbox li small{color:var(--mute);font-weight:500;font-size:12px}
+.pbox li.sel{background:var(--bg);color:var(--accent)}
+.phint{font:500 11px 'JetBrains Mono',monospace;color:var(--mute);padding:10px 16px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.yrs i:after,.tabar i{transform:none}.dotg i{background:var(--accent2)}}
+</style>
+</head>
+<body>
+<aside class="rail" aria-label="Main navigation">
+  <div class="brand"><div class="mono">VG</div><div><b>Vishal Garg</b><span>Forecasting &amp; Analytics</span></div></div>
+  <nav class="nav">
+    <a class="nv on" data-go="home" href="#home"><i>🏠</i><span>Home</span></a>
+    <a class="nv" data-go="career" href="#career"><i>📈</i><span>Career</span></a>
+    <a class="nv" data-go="impact" href="#impact"><i>🏆</i><span>Impact</span></a>
+    <a class="nv" data-go="method" href="#method"><i>🧭</i><span>Method</span></a>
+    <a class="nv" data-go="lab" href="#lab"><i>🧪</i><span>Forecast Lab</span></a>
+    <a class="nv" data-go="expertise" href="#expertise"><i>🧰</i><span>Expertise</span></a>
+    <a class="nv" data-go="contact" href="#contact"><i>✉️</i><span>Contact</span></a>
+  </nav>
+  <div class="railfoot">📍 Hyderabad, India<br><a href="Vishal_Garg_Profile.pdf" download>⬇ One-page profile (PDF)</a></div>
+</aside>
+
+<main>
+<header class="tbar">
+  <div class="greet"><b id="greet">Hello 👋</b><span>Welcome to my portfolio. Explore, or search for anything.</span></div>
+  <div class="tact">
+    <button class="kbtn" id="kbtn" aria-label="Search pages and actions">🔍 <span class="kl">Search</span><kbd>Ctrl K</kbd></button>
+    <button class="themebtn" id="theme" aria-label="Toggle light and dark theme">◐</button>
+    <a class="tcta" data-go="contact" href="#contact">Let's talk</a>
+  </div>
+</header>
+<!-- HOME -->
+<section class="view on" id="v-home">
+  <div class="bento">
+    <div class="t hero-t s8 r2">
+      <div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div>
+      <div class="th"><span>Portfolio · Forecasting &amp; Analytics</span><div class="avatar" title="Vishal Garg"><img src="photo.jpg" alt="Vishal Garg" onerror="this.remove()"><span>VG</span></div></div>
+      <h1 class="hname">VISHAL GARG</h1>
+      <div class="hrole">Manager, <span>Forecasting &amp; Analytics</span></div>
+      <div class="hask"><b>Questions I help leaders answer:</b> <span id="askt"></span><i class="caret"></i></div>
+      <p class="hlead">5+ years turning patient data, market events and pricing assumptions into forecasts that leaders commit launches and budgets to, from ZS Associates to Sanofi.</p>
+      <div class="hchips"><span>Rare disease forecasting</span><span>Launch &amp; scenario planning</span><span>GTN &amp; payer mix</span><span>Demand planning</span><span>Executive dashboards</span></div>
+      <div class="ctas">
+        <a class="btn p" data-go="lab" href="#lab">Explore the forecast model →</a>
+        <a class="btn g" data-go="career" href="#career">See my career</a>
+        <a class="btn g" href="Vishal_Garg_Profile.pdf" download>⬇ Profile PDF</a>
+      </div>
+    </div>
+    <div class="t s4">
+      <div class="th"><span>Live forecast</span><a class="thl" data-go="lab" href="#lab">Open lab →</a></div>
+      <div class="big" id="mini-k"></div>
+      <p class="sm" id="mini-l" style="margin:4px 0 0">Year-5 net revenue · base case (illustrative)</p>
+      <div class="mseg" id="mseg"><button data-s="down">Downside</button><button data-s="base" class="on">Base</button><button data-s="up">Upside</button></div>
+      <svg id="cmini" viewBox="0 0 340 130" width="100%" aria-label="Scenario revenue preview"></svg>
+    </div>
+    <div class="t s4">
+      <div class="now"><span class="dot"></span>CURRENT ROLE</div>
+      <h3>Manager, Forecasting &amp; Analytics</h3>
+      <p class="sm">Sanofi · Hyderabad · since May 2026</p>
+      <p class="sm" style="margin-top:10px">Owns the monthly US rare disease forecast for Fabry, Gaucher and MPS I across a ~$1B market.</p>
+    </div>
+
+    <div class="t kt s3"><div><div class="kn" data-to="5" data-suf="+">0</div><span>Years in pharma forecasting</span></div>
+      <div class="kv"><div class="yrs"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div><div class="kvl"><span>2021</span><span>Today</span></div></div></div>
+    <div class="t kt s3"><div><div class="kn" data-to="40" data-suf="+">0</div><span>Countries covered in vaccine forecasting models</span></div>
+      <div class="kv"><div class="dotg" id="dotg"></div></div></div>
+    <div class="t kt acc s3"><div><div class="kn" data-pre="~$" data-to="1" data-suf="B">0</div><span>US rare disease market owned</span></div>
+      <div class="kv"><div class="brands"><span>Fabry</span><span>Gaucher</span><span>MPS I</span></div></div></div>
+    <div class="t kt s3"><div><div class="kn" data-to="4">0</div><span>Therapy areas covered</span></div>
+      <div class="kv"><div class="tabar"><i style="--i:0;background:var(--accent)" title="Rare diseases"></i><i style="--i:1;background:var(--accent2)" title="Oncology"></i><i style="--i:2;background:var(--warn)" title="Vaccines"></i><i style="--i:3;background:var(--good)" title="Biosimilars"></i></div><div class="kvl"><span>Rare</span><span>Onc</span><span>Vacc</span><span>Bio</span></div></div></div>
+
+    <div class="t s7" id="impt">
+      <div class="th"><span>Selected impact</span><a class="thl" data-go="impact" href="#impact">All highlights →</a></div>
+      <div class="car"><div class="track" id="track"></div></div>
+      <div class="cdots" id="cdots"></div>
+    </div>
+    <div class="t link s5" data-go="career">
+      <div class="th"><span>Career curve</span><em>Explore →</em></div>
+      <svg id="cmini2" viewBox="0 0 600 200" width="100%" aria-label="Career curve preview"></svg>
+      <h3 style="margin-top:6px">Intern to Manager in five years</h3>
+      <p class="sm">ZS Associates (2021–2024) then Sanofi (2024–now)</p>
+    </div>
+
+    <div class="t s6">
+      <div class="th"><span>The questions I answer</span><em>Tap to try one →</em></div>
+      <div class="qrow" data-tab="epi"><b>1</b><span>How big is the opportunity?</span><i>→</i></div>
+      <div class="qrow" data-tab="ev"><b>2</b><span>What if a competitor launches or exclusivity ends?</span><i>→</i></div>
+      <div class="qrow" data-tab="conv"><b>3</b><span>Where will net revenue land?</span><i>→</i></div>
+      <div class="qrow" data-tab="ev"><b>4</b><span>Why did we miss, or beat, the plan?</span><i>→</i></div>
+    </div>
+    <div class="t link s6" data-go="expertise">
+      <div class="th"><span>Therapy areas</span><em>Expertise →</em></div>
+      <div class="areas2 g2">
+        <div class="ar"><i style="background:var(--accent)"></i><div><b>Rare diseases</b><small>Fabry · Gaucher · MPS I</small></div></div>
+        <div class="ar"><i style="background:var(--accent2)"></i><div><b>Oncology</b><small>NSCLC · Myeloma · Prostate</small></div></div>
+        <div class="ar"><i style="background:var(--warn)"></i><div><b>Vaccines</b><small>Influenza · COVID-19 · CMV</small></div></div>
+        <div class="ar"><i style="background:var(--good)"></i><div><b>Biosimilars</b><small>$20B ophthalmology market</small></div></div>
+      </div>
+    </div>
+
+    <div class="t link s7" data-go="expertise">
+      <div class="th"><span>Toolkit</span><em>Skills →</em></div>
+      <div class="chips2"><span class="cp">Excel</span><span class="cp">VBA</span><span class="cp">Power BI</span><span class="cp">IQVIA</span><span class="cp">Financial modeling</span><span class="cp">Dashboards</span><span class="cp">GTN analysis</span><span class="cp">Scenario planning</span><span class="cp">Variance analysis</span><span class="cp soft">Python · R (working knowledge)</span></div>
+    </div>
+    <div class="t cta-t s5">
+      <div class="th"><span>Get in touch</span></div>
+      <h3 style="margin-bottom:8px">Let's talk forecasting.</h3>
+      <a class="ln" href="mailto:vishalgarg1801@gmail.com"><span>✉ Email</span><span>→</span></a>
+      <a class="ln" href="https://www.linkedin.com/in/vishal-garg-67a717185" target="_blank" rel="noopener"><span>in LinkedIn</span><span>↗</span></a>
+      <a class="ln" href="Vishal_Garg_Profile.pdf" download><span>⬇ One-page PDF</span><span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="view" id="v-impact">
+  <div class="vh"><div class="eyebrow">Impact</div><h1>Numbers people plan around.</h1>
+  <p class="lead">Six highlights from five years of forecasting across consulting and industry.</p></div>
+  <div class="impg" id="impg"></div>
+</section>
+
+<!-- CAREER -->
+<section class="view" id="v-career">
+  <div class="vh"><div class="eyebrow">Career</div><h1>My career, plotted like a launch curve.</h1>
+  <p class="lead">Scope and ownership have climbed steadily since 2021, like an uptake curve with a few well-timed events. Select a milestone to see what happened.</p></div>
+  <div class="curve"><svg id="ccurve" viewBox="0 0 1000 400" role="img" aria-label="Career curve from intern to manager"></svg></div>
+  <div class="cchips" id="cchips"></div>
+  <div class="curve cdet" id="cdet"></div>
+</section>
+
+<!-- METHOD -->
+<section class="view" id="v-method">
+  <div class="vh"><div class="eyebrow">How I build a forecast</div><h1>Three engines. One decision-ready view.</h1>
+  <p class="lead">Every forecast follows the same logic: size the patient pool, predict how share moves, convert patients into demand and revenue. Click a stage to open it in the Forecast Lab.</p></div>
+  <div class="flow">
+    <div class="stage" data-tab="epi">
+      <div class="num">STAGE 01</div><h3>Epidemiology</h3><div class="sub">Who has the disease, and who is treated?</div>
+      <ol class="steps">
+        <li>Country population<small>Growth over time</small></li>
+        <li>Prevalence / incidence<small>Prevalent pool or new cases</small></li>
+        <li>Diagnosis rate<small>Share of patients identified</small></li>
+        <li>Treatment rate<small>Share of diagnosed on therapy</small></li>
+        <li class="out">Treated patient pool</li>
+      </ol>
+    </div>
+    <div class="arrow"></div>
+    <div class="stage" data-tab="ev">
+      <div class="num">STAGE 02</div><h3>Market Events</h3><div class="sub">Where does our share go, and why?</div>
+      <ol class="steps">
+        <li>New vs continuing patients<small>Plus disease stages where relevant</small></li>
+        <li>Future events<small>Competitor launch · LOE · promotion · age and indication expansion</small></li>
+        <li>Uptake curves<small>Time to peak and % impact per event</small></li>
+        <li>Multi-event stacking<small>Isolate each event's effect on the brand</small></li>
+        <li class="out">Market share and patients on product</li>
+      </ol>
+    </div>
+    <div class="arrow"></div>
+    <div class="stage" data-tab="conv">
+      <div class="num">STAGE 03</div><h3>Conversions</h3><div class="sub">From patients to units to dollars.</div>
+      <ol class="steps">
+        <li>Weight, dose, frequency<small>Based on the product profile</small></li>
+        <li>Compliance and wastage<small>Real-world consumption</small></li>
+        <li>Demand in units<small>Vials, packs or doses</small></li>
+        <li>Gross price and discounts<small>Payer mix, rebates, fees (GTN)</small></li>
+        <li class="out">Gross and net revenue</li>
+      </ol>
+    </div>
+  </div>
+  <div class="dash-band">
+    <h3>📊 Stage 04 · Dashboards built into the model</h3>
+    <div class="chiprow"><span>Top-down funnel in numbers</span><span>Scenario comparison</span><span>Waterfall analysis</span><span>Event impact bridge</span><span>Share and patient trends</span><span>Variance vs actuals</span></div>
+  </div>
+  <div class="formula" aria-label="Forecast formula chain">
+    <b>Population</b><i>×</i><b>Prevalence</b><i>×</i><b>Dx</b><i>×</i><b>Tx</b><i>=</i><b class="k">Treated pool</b><i>×</i><b>Share (events)</b><i>=</i><b class="k">Patients</b><i>×</i><b>Dose · Freq · Compliance · Waste</b><i>=</i><b class="k">Units</b><i>×</i><b>WAC</b><i>=</i><b class="k">Gross</b><i>−</i><b>GTN</b><i>=</i><b class="k">Net revenue</b>
+  </div>
+
+</section>
+
+<!-- LAB -->
+<section class="view" id="v-lab">
+  <div class="vh"><div class="eyebrow">Forecast Lab</div><h1>A mini forecast model, live in your browser.</h1>
+  <p class="lead">An illustrative rare disease launch built on the three-engine logic. Change the epidemiology, switch market events on and off, adjust dosing and GTN, and watch the dashboards respond. <b>All inputs are synthetic and do not represent any Sanofi product.</b></p></div>
+  <div class="labtop">
+    <div><span class="tl2">SCENARIO</span><div class="seg" id="scen"><button data-v="down">Downside</button><button data-v="base" class="on">Base</button><button data-v="up">Upside</button></div></div>
+    <div><span class="tl2">YEAR</span><div class="seg" id="yr5"></div></div>
+    <div style="min-width:200px;flex:1;max-width:260px" class="sl"><label style="margin:0">Scenario spread <b id="vspread"></b></label><input id="spread" type="range" min="5" max="50" value="25"></div>
+  </div>
+  <div class="lab">
+    <div class="card panel">
+      <div class="tabs" id="tabs"><button data-t="epi" class="on">① Epidemiology</button><button data-t="ev">② Market Events</button><button data-t="conv">③ Conversions</button></div>
+      <div id="ctl"></div>
+    </div>
+    <div>
+      <div class="kpis">
+        <div class="kpi"><small>Treated pool · <span class="yl"></span></small><b id="k1"></b></div>
+        <div class="kpi"><small>Patients on product</small><b id="k2"></b></div>
+        <div class="kpi"><small>Demand (vials)</small><b id="k3"></b></div>
+        <div class="kpi"><small>Net revenue</small><b id="k4" style="color:var(--accent)"></b></div>
+      </div>
+      <div class="dash">
+        <div class="card wide"><h4>Scenario comparison · quarterly net revenue ($M)</h4><div class="legend"><span><i style="background:var(--accent)"></i>Upside</span><span><i style="background:var(--accent2)"></i>Base</span><span><i style="background:var(--warn)"></i>Downside</span></div><svg id="c1" viewBox="0 0 700 250" width="100%"></svg></div>
+        <div class="card"><h4>Top-down funnel · <span class="yl"></span></h4><div class="cap">Population to net revenue, selected scenario</div><div class="fun" id="fun"></div></div>
+        <div class="card"><h4>Gross-to-net waterfall · <span class="yl"></span></h4><div class="cap">Gross revenue to net revenue ($M)</div><svg id="c2" viewBox="0 0 340 250" width="100%"></svg></div>
+        <div class="card"><h4>Market share and events</h4><div class="cap">Numbered markers show when each active event begins</div><svg id="c3" viewBox="0 0 340 230" width="100%"></svg></div>
+        <div class="card"><h4>Event impact bridge · <span class="yl"></span></h4><div class="cap">Patients on product: uptake only to with events</div><svg id="c4" viewBox="0 0 340 230" width="100%"></svg></div>
+        <div class="card wide"><h4>Patient dynamics · quarterly</h4><div class="legend"><span><i style="background:var(--accent2)"></i>Continuing patients (end of quarter)</span><span><i style="background:var(--accent)"></i>New starts in quarter</span></div><svg id="c5" viewBox="0 0 700 230" width="100%"></svg></div>
+      </div>
+      <div class="note">Illustrative model: share uses a logistic uptake curve with a time to peak; events apply a ramped % impact to share or to the eligible pool; patients split into continuing and new starts using a discontinuation rate; units = patients × doses × vials per dose × compliance, with a wastage factor; net = gross − payer-mix rebates and fees.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- EXPERTISE -->
+<section class="view" id="v-expertise">
+  <div class="vh"><div class="eyebrow">Expertise</div><h1>Where I add value.</h1></div>
+  <div class="cards">
+    <div class="ex"><div class="ic">📈</div><h3>Strategic Forecasting &amp; Scenario Planning</h3><p>Multi-scenario models for patients, volumes, revenue, budgeting and rolling forecasts.</p></div>
+    <div class="ex"><div class="ic">🧬</div><h3>Pharma &amp; Rare Disease Analytics</h3><p>IQVIA and specialty pharmacy data used to read patient trends and market opportunities.</p></div>
+    <div class="ex"><div class="ic">🚀</div><h3>Launch Forecasting &amp; Market Assessment</h3><p>Launch forecasts, market sizing and share scenarios that guide commercial strategy.</p></div>
+    <div class="ex"><div class="ic">💰</div><h3>Financial Forecasting &amp; Market Access</h3><p>GTN, payer mix, pricing and volume assumptions brought together into revenue projections.</p></div>
+    <div class="ex"><div class="ic">⚙️</div><h3>Forecast Automation &amp; Dashboards</h3><p>Excel, VBA and Power BI used to automate models, track variances and give leadership one clear view.</p></div>
+    <div class="ex"><div class="ic">🤝</div><h3>Cross-Functional Leadership</h3><p>Alignment across Commercial, Finance, Market Research and Supply Planning, plus mentoring of juniors.</p></div>
+  </div>
+  <div class="areas">
+    <div class="area"><b>Rare Diseases</b><span>Fabry · Gaucher · MPS I</span></div>
+    <div class="area"><b>Oncology</b><span>NSCLC · Multiple Myeloma · Prostate</span></div>
+    <div class="area"><b>Vaccines</b><span>Influenza · COVID-19 · CMV · CIC</span></div>
+    <div class="area"><b>Biosimilars</b><span>$20B ophthalmology market</span></div>
+  </div>
+
+  <div class="sec-t">Toolkit</div>
+  <div class="filters" id="filters" style="margin-top:10px"><button class="f on" data-k="all">All</button><button class="f" data-k="tech">Technical</button><button class="f" data-k="func">Functional</button><button class="f" data-k="basic">Working knowledge</button></div>
+  <div class="chips" id="chips"></div>
+  <p class="sk-note">Dashed chips are areas where I have working knowledge and partner with specialist teams.</p>
+  <div class="edu">
+    <div class="t"><div class="th"><span>Education</span></div><h3>B.Tech, Information Technology</h3><p class="sm">SRM Institute of Science and Technology · Chennai · 2017–2021</p></div>
+    <div class="t"><div class="th"><span>Languages</span></div><h3>English · Hindi</h3><p class="sm">Working across US, Canada, Europe and India teams</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" id="v-contact">
+  <div class="vh"><div class="eyebrow">Contact</div><h1>Let's connect.</h1></div>
+  <div class="t cbig">
+    <h2>Open to conversations on forecasting, analytics and pharma strategy.</h2>
+    <p>Whether it is a launch forecast, a portfolio question or a role you think I would fit, I would be glad to hear from you.</p>
+    <div class="ctas">
+      <a class="btn p" href="mailto:vishalgarg1801@gmail.com">✉ vishalgarg1801@gmail.com</a>
+      <a class="btn g" href="https://www.linkedin.com/in/vishal-garg-67a717185" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn g" href="Vishal_Garg_Profile.pdf" download>⬇ One-page profile (PDF)</a>
+    </div>
+  </div>
+</section>
+<div class="foot">© <span id="yr"></span> Vishal Garg · Hyderabad, India</div>
+</main>
+<div class="pal" id="pal" role="dialog" aria-label="Search pages and actions"><div class="pbox"><input id="pin" placeholder="Search pages and actions…" autocomplete="off"><ul id="plist"></ul><div class="phint">↑ ↓ to move · Enter to open · Esc to close · Ctrl K anytime</div></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const css=n=>getComputedStyle(root).getPropertyValue(n).trim();
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+const jobs=[
+ {t:"Manager – Forecasting & Analytics",c:"Sanofi",l:"Hyderabad",w:"05/2026 – Present",now:1,b:[
+  "<b>Strategic forecasting &amp; portfolio ownership:</b> lead end-to-end monthly US rare disease forecasting for Fabry, Gaucher and MPS I across an approximately $1B market, integrating IQVIA and specialty pharmacy data to guide senior leadership.",
+  "<b>Cross-functional alignment:</b> partner with Commercial, Finance, Market Access and Market Research to align patient, volume, revenue, GTN and payer mix assumptions with brand objectives.",
+  "<b>Launch forecasting:</b> develop upside scenarios for an upcoming rare disease launch using share, pricing and adoption assumptions.",
+  "<b>Performance analytics:</b> integrate actuals, market intelligence and scenarios to assess variances, refine assumptions and deliver insights for monthly business reviews.",
+  "<b>Demand planning:</b> coordinate with Finance, Global Forecasting and Supply Planning to support budget cycles, rolling forecasts and manufacturing decisions.",
+  "<b>Leadership:</b> present recommendations to US leadership and coach junior team members on models, data sources and processes."]},
+ {t:"Senior Analyst – Forecasting",c:"Sanofi",l:"Hyderabad",w:"08/2024 – 04/2026",b:[
+  "<b>Scenario modeling:</b> built tailored multi-scenario models across product lifecycles, turning market dynamics into actionable insight.",
+  "<b>Vaccine demand forecasting:</b> led forecasting for influenza, COVID-19 and combination vaccines.",
+  "<b>New drug launch:</b> engineered monthly models with multiple scenario simulations to assess a newly acquired molecule, informing launch and investment decisions.",
+  "<b>Market sizing:</b> ran opportunity assessments to evaluate growth potential and alternative business outcomes."]},
+ {t:"Decision Analytics Associate Consultant",c:"ZS Associates",l:"Pune",w:"01/2024 – 08/2024",b:[
+  "<b>Platform transformation:</b> led end-to-end migration of forecasting platforms for a Fortune 50 client, improving oncology model accuracy, scalability and usability.",
+  "<b>Global vaccines:</b> built forecasting models across 40+ countries for COVID-19, influenza and CIC vaccines, contributing to a three-year project extension.",
+  "<b>Executive dashboards:</b> designed interactive dashboards that turned complex forecasting data into executive-ready intelligence.",
+  "<b>Regional solutions:</b> delivered forecasting for the US, Canada and Europe."]},
+ {t:"Decision Analytics Associate",c:"ZS Associates",l:"Pune",w:"08/2021 – 12/2023",b:[
+  "<b>Predictive forecasting:</b> contributed to time-series and machine learning models that improved US insurance enrollment forecasting and seasonal demand planning.",
+  "<b>CMV vaccine demand:</b> expanded Excel-based models to forecast demand across G7 markets.",
+  "<b>Oncology patient flow:</b> created models for NSCLC, Multiple Myeloma and Prostate Cancer across the US and Canada.",
+  "<b>Market intelligence:</b> analysed demand scenarios to identify growth opportunities."]},
+ {t:"Decision Analytics Associate Intern",c:"ZS Associates",l:"Pune",w:"02/2021 – 06/2021",b:[
+  "<b>Biosimilar launch strategy:</b> enhanced launch forecasts and share scenarios for the $20B ophthalmology market using adoption curves and competitive insights.",
+  "<b>Market simulation:</b> modeled adoption trends and competitive scenarios to support commercial decisions."]}
+];
+
+
+/* ---------- skills ---------- */
+const skills=[["tech","Microsoft Excel"],["tech","VBA"],["tech","Power BI"],["tech","IQVIA"],["tech","Data Analytics"],["tech","Financial Modeling"],["tech","Dashboarding"],["tech","Process Automation"],["tech","Data Visualization"],
+["func","Strategic Forecasting"],["func","Scenario Planning"],["func","Market Sizing"],["func","Budgeting"],["func","Revenue Forecasting"],["func","Demand Planning"],["func","Launch Strategy"],["func","Patient Modeling"],["func","Market Research"],["func","Pricing Analysis"],["func","Payer Mix Analysis"],["func","GTN Analysis"],["func","Variance Analysis"],["func","Inventory Analysis"],["func","Stakeholder Management"],["func","Strategic Planning"],["basic","Python"],["basic","R"],["basic","Time-series models"]];
+skills.forEach(([k,n])=>{const s=document.createElement('span');s.className='chip'+(k==='basic'?' soft':'');s.dataset.k=k;s.textContent=n;$('chips').appendChild(s)});
+$('filters').onclick=e=>{const b=e.target.closest('.f');if(!b)return;
+  document.querySelectorAll('.f').forEach(x=>x.classList.toggle('on',x===b));
+  $('chips').querySelectorAll('.chip').forEach(c=>c.classList.toggle('hide',b.dataset.k!=='all'&&c.dataset.k!==b.dataset.k))};
+
+
+
+/* =====================================================
+   FORECAST LAB
+===================================================== */
+const S={pop:335,prev:12,dx:55,tx:60,popg:.5, peak:20,ttp:30,disc:12,
+  wt:70,dose:1,freq:26,vial:35,comp:90,waste:5, wac:2400,mixC:50,mixM:30,mixD:15,rbC:12,rbM:6,rbD:35,fees:4,
+  spread:25,scen:'base',year:5,tab:'epi'};
+const EV=[
+ {n:'Competitor launch',s:'Competitor',t:'share',on:1,m:18,imp:-15,ramp:18},
+ {n:'Loss of exclusivity (generic)',s:'LOE',t:'share',on:0,m:48,imp:-30,ramp:12},
+ {n:'Promotional push',s:'Promo',t:'share',on:1,m:9,imp:8,ramp:9},
+ {n:'Age expansion',s:'Age exp.',t:'pool',on:1,m:24,imp:12,ramp:12},
+ {n:'Indication expansion',s:'Indication',t:'pool',on:0,m:36,imp:20,ramp:18}];
+const CFG={
+ epi:[['#','Population and disease'],['pop','Country population',50,400,5,v=>v+'M'],['prev','Prevalence (per 100K)',1,60,1,v=>v],['popg','Population growth per year',0,2,.1,v=>v+'%'],['#','Patient funnel'],['dx','Diagnosis rate',10,100,1,v=>v+'%'],['tx','Treatment rate',10,100,1,v=>v+'%']],
+ up:[['#','Brand uptake'],['peak','Peak market share',5,60,1,v=>v+'%'],['ttp','Time to peak (months)',6,48,1,v=>v],['disc','Annual discontinuation',0,30,1,v=>v+'%'],['#','Market events (ramped % impact)']],
+ conv:[['#','Dosing and consumption'],['wt','Patient weight (kg)',20,120,1,v=>v],['dose','Dose (mg/kg)',.1,3,.1,v=>v],['freq','Doses per year',4,52,1,v=>v],['vial','Vial size (mg)',10,100,5,v=>v],['comp','Compliance',50,100,1,v=>v+'%'],['waste','Wastage factor',0,25,1,v=>v+'%'],
+  ['#','Price and gross-to-net'],['wac','Gross price per vial (WAC)',500,8000,50,v=>'$'+v.toLocaleString()],['mixC','Payer mix: Commercial',0,100,1,v=>v+'%'],['mixM','Payer mix: Medicare',0,100,1,v=>v+'%'],['mixD','Payer mix: Medicaid',0,100,1,v=>v+'%'],['rbC','Commercial rebate',0,50,1,v=>v+'%'],['rbM','Medicare rebate',0,50,1,v=>v+'%'],['rbD','Medicaid rebate',0,70,1,v=>v+'%'],['fees','Distribution and other fees',0,15,1,v=>v+'%']]
+};
+const fmtM=v=>'$'+(Math.abs(v)>=1000?(v/1000).toFixed(2)+'B':v.toFixed(1)+'M');
+const fmtN=n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':Math.round(n).toString();
+const sl=(k,lab,mn,mx,st,f)=>`<div class="sl"><label>${lab}<b id="v_${k}">${f(S[k])}</b></label><input type="range" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${S[k]}"></div>`;
+function renderCtl(){
+  const t=S.tab;let h='';
+  const cfg=t==='ev'?CFG.up:CFG[t];
+  cfg.forEach(c=>{h+=c[0]==='#'?`<div class="grp">${c[1]}</div>`:sl(...c.slice(0,5),c[5])});
+  if(t==='ev'){
+    EV.forEach((e,i)=>{h+=`<div class="evc ${e.on?'':'off'}" data-i="${i}"><div class="evh"><span class="bd">${i+1}</span>${e.n}<em>${e.t==='share'?'share':'pool'}</em><input type="checkbox" data-e="${i}" data-f="on" ${e.on?'checked':''} aria-label="Toggle ${e.n}"></div>
+      <div class="sl"><label>Start month <b id="e${i}m">${e.m}</b></label><input type="range" data-e="${i}" data-f="m" min="1" max="60" value="${e.m}"></div>
+      <div class="sl"><label>% impact on ${e.t==='share'?'our share':'eligible pool'} <b id="e${i}imp">${e.imp>0?'+':''}${e.imp}%</b></label><input type="range" data-e="${i}" data-f="imp" min="-50" max="50" value="${e.imp}"></div>
+      <div class="sl"><label>Time to full impact (months) <b id="e${i}ramp">${e.ramp}</b></label><input type="range" data-e="${i}" data-f="ramp" min="3" max="36" value="${e.ramp}"></div></div>`});
+  }
+  if(t==='conv'){const o=Math.max(0,100-S.mixC-S.mixM-S.mixD);h+=`<div class="note" id="other">Other / cash payers: ${o}% (no rebate). If mix exceeds 100% it is normalised.</div>`}
+  $('ctl').innerHTML=h;
+}
+$('ctl').addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.e!==undefined){
+    const i=+t.dataset.e,f=t.dataset.f;
+    if(f==='on'){EV[i].on=t.checked?1:0;t.closest('.evc').classList.toggle('off',!t.checked)}
+    else{EV[i][f]=+t.value;$(`e${i}${f}`).textContent=f==='imp'?(EV[i].imp>0?'+':'')+EV[i].imp+'%':EV[i][f]}
+  }else if(t.dataset.k){
+    S[t.dataset.k]=+t.value;
+    const c=[...CFG.epi,...CFG.up,...CFG.conv].find(x=>x[0]===t.dataset.k);
+    $('v_'+t.dataset.k).textContent=c[5](S[t.dataset.k]);
+    if($('other'))$('other').textContent=`Other / cash payers: ${Math.max(0,100-S.mixC-S.mixM-S.mixD)}% (no rebate). If mix exceeds 100% it is normalised.`;
+  }
+  update();
+});
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;setTab(b.dataset.t)};
+function setTab(t){S.tab=t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));renderCtl()}
+$('scen').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.scen=b.dataset.v;document.querySelectorAll('#scen button').forEach(x=>x.classList.toggle('on',x===b));update()};
+for(let y=1;y<=5;y++){const b=document.createElement('button');b.textContent='Y'+y;b.dataset.y=y;if(y===5)b.className='on';$('yr5').appendChild(b)}
+$('yr5').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.year=+b.dataset.y;document.querySelectorAll('#yr5 button').forEach(x=>x.classList.toggle('on',x===b));update()};
+$('spread').oninput=e=>{S.spread=+e.target.value;update()};
+document.querySelectorAll('[data-tab]').forEach(s=>s.onclick=()=>{setTab(s.dataset.tab);go('lab')});
+
+/* model */
+const smooth=r=>{r=clamp(r,0,1);return r*r*(3-2*r)};
+const sig=x=>1/(1+Math.exp(-x));
+const uptake=m=>{const n=(sig((m/S.ttp)*6-3)-sig(-3))/(sig(3)-sig(-3));return clamp(n,0,1.05)};
+const NM=60;
+const norm=()=>{const t=Math.max(100,S.mixC+S.mixM+S.mixD);return{c:S.mixC/t,m:S.mixM/t,d:S.mixD/t}};
+const gtnPct=()=>{const n=norm();return n.c*S.rbC/100+n.m*S.rbM/100+n.d*S.rbD/100+S.fees/100};
+const adjOf=(e,f,s)=>e.imp>0?e.imp/100*(1+s*f):e.imp/100*(1-s*f);
+const basePool0=()=>S.pop*1e6*S.prev/1e5*S.dx/100*S.tx/100;
+function poolAt(m,f,s,withEv=true){
+  let p=basePool0()*Math.pow(1+S.popg/100,m/12);
+  if(withEv)EV.forEach(e=>{if(e.on&&e.t==='pool')p*=1+adjOf(e,f,s)*smooth((m-e.m)/e.ramp)});
+  return p;
+}
+function shareAt(m,f,s,withEv=true){
+  let sh=uptake(m)*S.peak/100*(1+s*f);
+  if(withEv)EV.forEach(e=>{if(e.on&&e.t==='share')sh*=1+adjOf(e,f,s)*smooth((m-e.m)/e.ramp)});
+  return clamp(sh,0,.95);
+}
+function model(f){
+  const s=S.spread/100,o={pool:[],share:[],pts:[],cont:[],newp:[],units:[],gross:[],net:[]};
+  const vpd=(S.wt*S.dose/S.vial)*(1+S.waste/100),gtn=gtnPct();let prev=0;
+  for(let m=1;m<=NM;m++){
+    const pool=poolAt(m,f,s),share=shareAt(m,f,s),tgt=share*pool;
+    const cont=Math.min(prev*(1-S.disc/100/12),tgt),nw=tgt-cont;
+    const units=tgt*S.freq/12*vpd*S.comp/100,gross=units*S.wac/1e6;
+    o.pool.push(pool);o.share.push(share);o.pts.push(tgt);o.cont.push(cont);o.newp.push(nw);o.units.push(units);o.gross.push(gross);o.net.push(gross*(1-gtn));
+    prev=tgt;
+  }
+  return o;
+}
+const sum=(a,y)=>a.slice((y-1)*12,y*12).reduce((x,v)=>x+v,0);
+const qsum=a=>Array.from({length:20},(_,q)=>a.slice(q*3,q*3+3).reduce((x,v)=>x+v,0));
+
+/* chart helpers */
+const NS='http://www.w3.org/2000/svg';
+function axes(W,H,l,r,t,b,max,fmt,xt){
+  let s='';
+  for(let i=0;i<=4;i++){const v=max*i/4,y=H-b-(v/max)*(H-t-b);s+=`<line x1="${l}" x2="${W-r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${l-6}" y="${y+3.5}" text-anchor="end">${fmt(v)}</text>`}
+  (xt||[]).forEach(([x,lab])=>s+=`<text x="${x}" y="${H-8}" text-anchor="middle">${lab}</text>`);
+  return s;
+}
+function lineChart(id,series,o){
+  const W=o.W,H=o.H,l=46,r=12,t=12,b=26,n=series[0].d.length;
+  const max=o.max||Math.max(...series.flatMap(s=>s.d))*1.12||1;
+  const px=i=>l+(i/(n-1))*(W-l-r),py=v=>H-b-(v/max)*(H-t-b);
+  let s=axes(W,H,l,r,t,b,max,o.fmt,o.xt(px));
+  if(o.band){const [u,d]=o.band;s+=`<path d="${u.map((v,i)=>(i?'L':'M')+px(i)+' '+py(v)).join('')} ${d.map((v,i)=>'L'+px(n-1-i)+' '+py(d[n-1-i])).join('')}Z" fill="var(--accent2)" opacity=".1"/>`}
+  series.forEach(se=>{s+=`<path d="${se.d.map((v,i)=>(i?'L':'M')+px(i).toFixed(1)+' '+py(v).toFixed(1)).join('')}" fill="none" stroke="${se.c}" stroke-width="${se.w||2.4}" ${se.dash?'stroke-dasharray="4 4"':''} stroke-linejoin="round"/>`});
+  if(o.extra)s+=o.extra(px,py,H,b,t);
+  $(id).innerHTML=s;
+}
+function waterfall(id,items,fmt,W,H){
+  const l=8,r=8,t=24,b=34,n=items.length,bw=(W-l-r)/n;
+  let run=0,pts=[];
+  items.forEach(it=>{if(it.tot){pts.push([0,it.v]);run=it.v}else{pts.push([run,run+it.v]);run+=it.v}});
+  const max=Math.max(...pts.flat())*1.06||1,py=v=>H-b-(v/max)*(H-t-b);
+  let s=`<line x1="${l}" x2="${W-r}" y1="${py(0)}" y2="${py(0)}" stroke="var(--line)"/>`;
+  items.forEach((it,i)=>{
+    const [a,c]=pts[i],y1=py(Math.max(a,c)),h=Math.max(1.5,Math.abs(py(a)-py(c))),x=l+i*bw+bw*.14,w=bw*.72;
+    const col=it.tot?'var(--accent2)':it.v<0?'var(--warn)':'var(--accent)';
+    s+=`<rect x="${x}" y="${y1}" width="${w}" height="${h}" rx="3" fill="${col}"><title>${it.l}: ${fmt(it.v)}</title></rect>`;
+    s+=`<text class="vt" x="${x+w/2}" y="${y1-5}" text-anchor="middle">${fmt(it.v)}</text>`;
+    s+=`<text x="${x+w/2}" y="${H-b+13}" text-anchor="middle">${it.l}</text>`;
+    if(i<n-1)s+=`<line x1="${x+w}" x2="${x+bw*1.28-bw*.14*0}" y1="${py(it.tot?it.v:pts[i][1])}" y2="${py(it.tot?it.v:pts[i][1])}" stroke="var(--line)" stroke-dasharray="2 2"/>`;
+  });
+  $(id).innerHTML=s;
+}
+
+function update(){
+  try{miniDraw()}catch(e){}
+  const F={up:1,base:0,down:-1},sc=S.scen,Y=S.year,s=S.spread/100;
+  $('vspread').textContent='±'+S.spread+'%';
+  document.querySelectorAll('.yl').forEach(e=>e.textContent='Year '+Y);
+  const M={up:model(1),base:model(0),down:model(-1)},m=M[sc],f=F[sc],idx=Y*12-1,mo=Y*12;
+  /* KPIs */
+  $('k1').textContent=fmtN(m.pool[idx]);$('k2').textContent=fmtN(m.pts[idx]);$('k3').textContent=fmtN(sum(m.units,Y));$('k4').textContent=fmtM(sum(m.net,Y));
+  /* scenario comparison */
+  const q={up:qsum(M.up.net),base:qsum(M.base.net),down:qsum(M.down.net)};
+  lineChart('c1',[{d:q.up,c:'var(--accent)'},{d:q.down,c:'var(--warn)'},{d:q.base,c:'var(--accent2)',w:3}],{W:700,H:250,fmt:v=>'$'+v.toFixed(0),band:[q.up,q.down],xt:px=>[0,4,8,12,16].map(i=>[px(i),'Y'+(i/4+1)])});
+  /* funnel */
+  const popN=S.pop*1e6*Math.pow(1+S.popg/100,mo/12),prevN=popN*S.prev/1e5,dxN=prevN*S.dx/100,txN=dxN*S.tx/100;
+  const rows=[['Country population',popN],['Prevalent patients',prevN],['Diagnosed',dxN],['Treated pool (base)',txN],['Treated pool + expansions',m.pool[idx]],['Patients on our product',m.pts[idx]]];
+  const maxLog=Math.log10(popN),minLog=Math.log10(Math.max(10,m.pts[idx]*.5));
+  let fh=rows.map(([l,v])=>{const w=clamp(((Math.log10(Math.max(v,1))-minLog)/(maxLog-minLog))*100,18,100);return `<div class="fr"><span>${l}</span><div class="fb" style="width:${w}%">${fmtN(v)}</div></div>`}).join('');
+  fh+=[['Annual demand (vials)',sum(m.units,Y),fmtN(sum(m.units,Y))],['Gross revenue',sum(m.gross,Y),fmtM(sum(m.gross,Y))],['Net revenue',sum(m.net,Y),fmtM(sum(m.net,Y))]].map(([l,,t],i)=>`<div class="fr"><span>${l}</span><div class="fb m" style="width:${[52,40,32][i]}%">${t}</div></div>`).join('');
+  $('fun').innerHTML=fh;
+  /* gross-to-net waterfall */
+  const g=sum(m.gross,Y),n=norm(),wf=[{l:'Gross',v:g,tot:1},{l:'Comm.',v:-g*n.c*S.rbC/100},{l:'Medicare',v:-g*n.m*S.rbM/100},{l:'Medicaid',v:-g*n.d*S.rbD/100},{l:'Fees',v:-g*S.fees/100},{l:'Net',v:sum(m.net,Y),tot:1}];
+  waterfall('c2',wf,v=>(v<0?'-':'')+'$'+Math.abs(v).toFixed(0),340,250);
+  /* share + events */
+  const sh=m.share.map(v=>v*100),shNo=Array.from({length:NM},(_,i)=>shareAt(i+1,f,s,false)*100);
+  lineChart('c3',[{d:shNo,c:'var(--mute)',dash:1,w:1.6},{d:sh,c:'var(--accent)',w:2.6}],{W:340,H:230,fmt:v=>v.toFixed(0)+'%',xt:px=>[0,12,24,36,48].map(i=>[px(i),'Y'+(i/12+1)]),
+    extra:(px,py,H,b,t)=>EV.map((e,i)=>e.on?`<line x1="${px(e.m-1)}" x2="${px(e.m-1)}" y1="${t}" y2="${H-b}" stroke="var(--accent2)" stroke-dasharray="3 3" opacity=".7"/><circle cx="${px(e.m-1)}" cy="${t+8}" r="8" fill="var(--accent2)"/><text x="${px(e.m-1)}" y="${t+11.5}" text-anchor="middle" style="fill:#fff;font-weight:700">${i+1}</text>`:'').join('')});
+  /* event bridge */
+  let cur=poolAt(mo,f,s,false)*shareAt(mo,f,s,false);const items=[{l:'Uptake only',v:cur,tot:1}];
+  EV.forEach(e=>{if(!e.on)return;const d=cur*adjOf(e,f,s)*smooth((mo-e.m)/e.ramp);cur+=d;items.push({l:e.s,v:d})});
+  items.push({l:'With events',v:cur,tot:1});
+  waterfall('c4',items,v=>(v<0?'-':'')+fmtN(Math.abs(v)),340,230);
+  /* patient dynamics */
+  const qc=Array.from({length:20},(_,i)=>m.cont[i*3+2]),qn=qsum(m.newp);
+  const W=700,H=230,l=46,r=12,t=12,b=26,max=Math.max(...qc.map((v,i)=>v+qn[i]))*1.12||1,bw=(W-l-r)/20;
+  const py=v=>H-b-(v/max)*(H-t-b);let sv=axes(W,H,l,r,t,b,max,fmtN,[0,4,8,12,16].map(i=>[l+i*bw+bw/2,'Y'+(i/4+1)]));
+  qc.forEach((v,i)=>{const x=l+i*bw+bw*.15,w=bw*.7;sv+=`<rect x="${x}" y="${py(v)}" width="${w}" height="${H-b-py(v)}" fill="var(--accent2)" rx="2"/><rect x="${x}" y="${py(v+qn[i])}" width="${w}" height="${Math.max(0,py(v)-py(v+qn[i]))}" fill="var(--accent)" rx="2"/>`});
+  $('c5').innerHTML=sv;
+}
+
+
+
+/* ---------- career curve ---------- */
+const TX=[[2021.1,12,'Intern'],[2021.6,28,'Associate'],[2024.0,50,'Assoc. Consultant'],[2024.6,70,'Sr Analyst'],[2026.35,92,'Manager']];
+const chron=[...jobs].reverse();
+function drawCurve(id,full){
+  const W=full?1000:600,H=full?400:200,pl=full?48:14,pr=full?48:14,pt=full?40:16,pb=full?76:14,x0=2021,x1=2027;
+  const X=t=>pl+(t-x0)/(x1-x0)*(W-pl-pr),Y=v=>H-pb-(v/100)*(H-pt-pb);
+  const sm=r=>r*r*(3-2*r),pts=[[2021,4],...TX.map(a=>[a[0],a[1]])];
+  const val=t=>{for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];if(t>=a[0]&&t<=b[0]){const r=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*(.55*sm(r)+.45*r)}}return pts[pts.length-1][1]};
+  let d='';for(let t=2021;t<=2026.351;t+=.02)d+=(d?'L':'M')+X(t).toFixed(1)+' '+Y(val(t)).toFixed(1);
+  const last=TX[4];
+  let g='<defs><linearGradient id="cg'+id+'" x1="0" x2="1"><stop offset="0" stop-color="var(--accent2)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient><linearGradient id="ca'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".25"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>';
+  if(full){
+    [0,25,50,75,100].forEach(v=>g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="2 5"/>`);
+    g+=`<text x="${pl}" y="16" style="fill:var(--mute);font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em">SCOPE &amp; OWNERSHIP →</text>`;
+    for(let y=2021;y<=2027;y++)g+=`<text x="${X(y)}" y="${H-pb+20}" text-anchor="middle" style="fill:var(--mute);font:500 12px Inter">${y}</text>`;
+    const bar=(a,b,l,c)=>`<rect x="${X(a)}" y="${H-pb+32}" width="${X(b)-X(a)}" height="22" rx="7" fill="${c}"/><text x="${(X(a)+X(b))/2}" y="${H-pb+47}" text-anchor="middle" style="fill:#fff;font:700 12px Inter">${l}</text>`;
+    g+=bar(2021.1,2024.55,'ZS Associates','var(--accent2)')+bar(2024.6,2026.9,'Sanofi','var(--accent)');
+  }
+  g+=`<path class="carea" d="${d} L${X(last[0])} ${Y(0)} L${X(2021)} ${Y(0)}Z" fill="url(#ca${id})"/>`;
+  g+=`<path class="cline" pathLength="1" d="${d}" fill="none" stroke="url(#cg${id})" stroke-width="${full?4:4}" stroke-linecap="round"/>`;
+  g+=`<path class="cproj" d="M${X(last[0])} ${Y(last[1])} Q ${X(2026.7)} ${Y(97)} ${X(2027)} ${Y(100)}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="6 7"/>`;
+  if(full)g+=`<text class="cproj" x="${X(2026.78)}" y="${Y(100)+24}" text-anchor="middle" style="fill:var(--accent);font:600 12px Inter">next?</text>`;
+  TX.forEach((t,i)=>{
+    if(!full){g+=`<circle class="cproj" cx="${X(t[0])}" cy="${Y(t[1])}" r="${i===4?8:5}" fill="${i===4?'var(--accent)':'var(--accent2)'}" stroke="var(--card)" stroke-width="2.5"/>`;return}
+    g+=`<g class="node" data-i="${i}" tabindex="0" role="button" aria-label="${t[2]}" style="--d:${i*.45+1}s"><circle class="ring" cx="${X(t[0])}" cy="${Y(t[1])}" r="23"/><circle class="c" cx="${X(t[0])}" cy="${Y(t[1])}" r="15"/><text class="nn" x="${X(t[0])}" y="${Y(t[1])+4.5}">${i+1}</text><text class="nl" x="${X(t[0])}" y="${Y(t[1])-28}">${t[2]}</text></g>`;
+  });
+  $(id).innerHTML=g;
+}
+drawCurve('ccurve',true);drawCurve('cmini2',false);
+$('cchips').innerHTML=chron.map((j,i)=>`<button data-i="${i}">${i+1} · ${TX[i][2]}</button>`).join('');
+function pick(i){
+  const j=chron[i];
+  document.querySelectorAll('.node').forEach(n=>n.classList.toggle('sel',+n.dataset.i===i));
+  document.querySelectorAll('#cchips button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  $('cdet').innerHTML=`<div><h3>${j.t}</h3><div class="m">${j.c} · ${j.l}</div><span class="w">${j.w}</span></div><ul>${j.b.map(x=>'<li>'+x+'</li>').join('')}</ul>`;
+}
+$('ccurve').addEventListener('click',e=>{const n=e.target.closest('.node');if(n)pick(+n.dataset.i)});
+$('ccurve').addEventListener('keydown',e=>{const n=e.target.closest('.node');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+n.dataset.i)}});
+$('cchips').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+pick(4);
+
+/* ---------- home: live mini chart ---------- */
+let miniScen='base';
+function miniDraw(){
+  const M={up:model(1),base:model(0),down:model(-1)};
+  const q={up:qsum(M.up.net),base:qsum(M.base.net),down:qsum(M.down.net)};
+  const nm={up:'upside',base:'base',down:'downside'},col={up:'var(--good)',base:'var(--accent)',down:'var(--warn)'};
+  $('mini-k').textContent=fmtM(sum(M[miniScen].net,5));
+  $('mini-l').textContent='Year-5 net revenue · '+nm[miniScen]+' case (illustrative)';
+  const W=340,H=130,l=4,r=4,t=10,b=8,max=Math.max(...q.up)*1.1||1;
+  const px=i=>l+i/19*(W-l-r),py=v=>H-b-v/max*(H-t-b);
+  const P=a=>a.map((v,i)=>(i?'L':'M')+px(i).toFixed(1)+' '+py(v).toFixed(1)).join('');
+  const area=P(q.up)+q.down.map((v,i)=>'L'+px(19-i).toFixed(1)+' '+py(q.down[19-i]).toFixed(1)).join('')+'Z';
+  let g=`<line x1="${l}" x2="${W-r}" y1="${py(0)}" y2="${py(0)}" stroke="var(--line)"/><path d="${area}" fill="var(--accent)" opacity=".1"/>`;
+  ['down','up','base'].sort((a,b)=>(a===miniScen)-(b===miniScen)).forEach(k=>{const on=k===miniScen;g+=`<path d="${P(q[k])}" fill="none" stroke="${col[k]}" stroke-width="${on?3.4:1.6}" opacity="${on?1:.45}" stroke-linecap="round"/>`});
+  const lv=q[miniScen][19];g+=`<circle cx="${px(19)}" cy="${py(lv)}" r="4.5" fill="${col[miniScen]}" stroke="var(--card)" stroke-width="2"/>`;
+  $('cmini').innerHTML=g;
+}
+function buildHero(){}
+function hloop(){}
+
+/* ---------- typing questions ---------- */
+const QS=["How big is the launch opportunity?","What if a competitor enters, or exclusivity ends?","Where will net revenue land next year?","Why did we miss, or beat, the forecast?"];
+let qi=0,qc=0,qd=false;
+function typeQ(){const el=$('askt'),q=QS[qi];
+  if(reduce){el.textContent=q;return}
+  if(!qd){qc++;el.textContent=q.slice(0,qc);if(qc===q.length){qd=true;return setTimeout(typeQ,2000)}return setTimeout(typeQ,38)}
+  qc--;el.textContent=q.slice(0,qc);if(qc===0){qd=false;qi=(qi+1)%QS.length;return setTimeout(typeQ,350)}setTimeout(typeQ,16)}
+
+/* ---------- KPI count-up ---------- */
+function countUp(){document.querySelectorAll('.kn').forEach(el=>{
+  const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'';let n=0;
+  if(reduce){el.textContent=pre+to+suf;return}
+  const step=()=>{n+=Math.max(.4,to/40);if(n>=to){el.textContent=pre+to+suf;return}el.textContent=pre+Math.floor(n)+suf;requestAnimationFrame(step)};step();
+})}
+
+/* ---------- router ---------- */
+const VIEWS=['home','career','impact','method','lab','expertise','contact'];
+function render(){
+  let v=location.hash.replace('#','');if(!VIEWS.includes(v))v='home';
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  document.querySelectorAll('.nv').forEach(a=>a.classList.toggle('on',a.dataset.go===v));
+  window.scrollTo(0,0);
+  if(v==='home'){requestAnimationFrame(()=>{buildHero();countUp()})}
+  if(v==='lab')update();
+}
+function go(v){if(location.hash==='#'+v)render();else location.hash=v}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t&&!t.matches('a[download]')){e.preventDefault();go(t.dataset.go)}});
+addEventListener('hashchange',render);
+
+/* ---------- theme ---------- */
+try{const t=localStorage.getItem('theme3');if(t)root.dataset.theme=t}catch(e){}
+$('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme3',root.dataset.theme)}catch(e){};update()};
+
+/* ---------- v3+ : greeting ---------- */
+(()=>{const h=new Date().getHours();$('greet').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+' 👋'})();
+
+/* ---------- v3+ : scenario toggle on live tile ---------- */
+$('mseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;miniScen=b.dataset.s;document.querySelectorAll('#mseg button').forEach(x=>x.classList.toggle('on',x===b));miniDraw()};
+
+/* ---------- v3+ : country dots ---------- */
+$('dotg').innerHTML=Array.from({length:40},(_,i)=>`<i style="--i:${i}"></i>`).join('');
+
+/* ---------- v3+ : impact ---------- */
+const IMPACT=[
+ ['~$1B portfolio','Monthly US forecast for Fabry, Gaucher and MPS I that guides senior leadership decisions.','Sanofi · Manager'],
+ ['Launch-ready','Upside scenarios for an upcoming rare disease launch, built on share, pricing and adoption assumptions.','Sanofi · Manager'],
+ ['New molecule','A monthly multi-scenario model for an acquired asset that informed launch and investment decisions.','Sanofi · Senior Analyst'],
+ ['Fortune 50','Led the client forecasting platform migration, lifting oncology model accuracy, scalability and usability.','ZS Associates'],
+ ['40+ countries','Vaccine demand models for COVID-19, influenza and CIC vaccines that helped earn a three-year project extension.','ZS Associates'],
+ ['$20B market','Biosimilar launch and market-share scenarios for the ophthalmology market.','ZS Associates · Intern']];
+$('track').innerHTML=IMPACT.map(x=>`<div class="slide"><b>${x[0]}</b><p>${x[1]}</p><small>${x[2]}</small></div>`).join('');
+$('cdots').innerHTML=IMPACT.map((_,i)=>`<button aria-label="Highlight ${i+1}"></button>`).join('');
+$('impg').innerHTML=IMPACT.map(x=>`<div class="t imc"><b>${x[0]}</b><p>${x[1]}</p><small>${x[2]}</small></div>`).join('');
+let ci=0,cpause=false;
+function car(i){ci=(i+IMPACT.length)%IMPACT.length;$('track').style.transform=`translateX(-${ci*100}%)`;[...$('cdots').children].forEach((d,k)=>d.classList.toggle('on',k===ci))}
+$('cdots').onclick=e=>{const b=e.target.closest('button');if(b)car([...$('cdots').children].indexOf(b))};
+$('impt').addEventListener('mouseenter',()=>cpause=true);$('impt').addEventListener('mouseleave',()=>cpause=false);
+car(0);if(!reduce)setInterval(()=>{if(!cpause&&$('v-home').classList.contains('on'))car(ci+1)},4500);
+
+/* ---------- v3+ : command palette ---------- */
+const CMDS=[
+ ['Home','Page',()=>go('home')],['Career','Page',()=>go('career')],['Impact highlights','Page',()=>go('impact')],['How I build a forecast','Page',()=>go('method')],
+ ['Forecast Lab','Page',()=>go('lab')],['Forecast Lab · Epidemiology','Lab',()=>{setTab('epi');go('lab')}],['Forecast Lab · Market events','Lab',()=>{setTab('ev');go('lab')}],['Forecast Lab · Conversions','Lab',()=>{setTab('conv');go('lab')}],
+ ['Expertise & skills','Page',()=>go('expertise')],['Contact','Page',()=>go('contact')],
+ ['Download one-page profile (PDF)','Action',()=>{const a=document.createElement('a');a.href='Vishal_Garg_Profile.pdf';a.download='';document.body.appendChild(a);a.click();a.remove()}],
+ ['Email Vishal','Action',()=>{location.href='mailto:vishalgarg1801@gmail.com'}],['Open LinkedIn profile','Action',()=>window.open('https://www.linkedin.com/in/vishal-garg-67a717185','_blank','noopener')],
+ ['Switch light / dark theme','Action',()=>$('theme').click()]];
+let psel=0,pitems=CMDS;
+function pdraw(){$('plist').innerHTML=pitems.map((c,i)=>`<li class="${i===psel?'sel':''}" data-i="${i}">${c[0]}<small>${c[1]}</small></li>`).join('')||'<li>No matches</li>'}
+function popen(){$('pal').classList.add('on');$('pin').value='';pitems=CMDS;psel=0;pdraw();setTimeout(()=>$('pin').focus(),20)}
+function pclose(){$('pal').classList.remove('on')}
+function prun(i){const c=pitems[i];if(!c)return;pclose();c[2]()}
+$('kbtn').onclick=popen;
+$('pal').addEventListener('click',e=>{if(e.target.id==='pal')pclose();const li=e.target.closest('li[data-i]');if(li)prun(+li.dataset.i)});
+$('pin').addEventListener('input',()=>{const q=$('pin').value.toLowerCase().trim();pitems=CMDS.filter(c=>c[0].toLowerCase().includes(q)||c[1].toLowerCase().includes(q));psel=0;pdraw()});
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('pal').classList.contains('on')?pclose():popen();return}
+  if(!$('pal').classList.contains('on')){if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();popen()}return}
+  if(e.key==='Escape')pclose();
+  if(e.key==='ArrowDown'){e.preventDefault();psel=Math.min(psel+1,pitems.length-1);pdraw()}
+  if(e.key==='ArrowUp'){e.preventDefault();psel=Math.max(psel-1,0);pdraw()}
+  if(e.key==='Enter'){e.preventDefault();prun(psel)}
+});
+
+/* ---------- init ---------- */
+$('yr').textContent=new Date().getFullYear();
+renderCtl();update();render();typeQ();
+const fl=()=>{if($('v-home').classList.contains('on'))buildHero()};
+if(document.fonts&&document.fonts.load){document.fonts.load('900 100px Inter').then(fl,fl)}
+</script>
+<script>
+/* PDF download: uses the viewer's save capability when published on claude.ai, plain link locally */
+(function(){
+  let dl=null,pdf=null;
+  const PDF='Vishal_Garg_Profile.pdf';
+  if(window.claude&&claude.use){
+    claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
+    fetch(PDF).then(r=>r.ok?r.blob():null).then(b=>{pdf=b}).catch(()=>{});
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest&&e.target.closest('a[download]');
+    if(!a||!dl||!pdf||!(a.getAttribute('href')||'').endsWith(PDF))return;
+    e.preventDefault();
+    dl.save({filename:PDF,data:pdf}).catch(()=>{});
+  },true);
+})();
+</script>
+</body>
+</html>
